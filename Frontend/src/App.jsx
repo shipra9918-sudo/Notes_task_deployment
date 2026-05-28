@@ -5,7 +5,7 @@ const[notes,setNotes]=useState([])
 console.log("hello integration")
 function fetchNotes()
 {
-axios.get('http://localhost:3000/api/notes')
+axios.get('https://notes-task-deployment.onrender.com/api/notes')
 .then((res)=>{
   setNotes(res.data.note)
 },[])
@@ -17,7 +17,7 @@ function handleSubmit(e){
   e.preventDefault()
   const{title,description}=e.target.elements
   console.log(title.value,description.value)
-  axios.post("http://localhost:3000/api/notes",{
+  axios.post("https://notes-task-deployment.onrender.com/api/notes",{
     title:title.value,
     description:description.value
   })
@@ -28,7 +28,7 @@ function handleSubmit(e){
 }
 
 function handleDeleteNote(noteId){
-axios.delete("http://localhost:3000/api/notes/"+noteId)
+axios.delete("https://notes-task-deployment.onrender.com/api/notes/"+noteId)
 .then(res=>{
   console.log(res.data)
   fetchNotes()
